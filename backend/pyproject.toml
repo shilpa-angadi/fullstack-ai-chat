@@ -1,0 +1,53 @@
+[project]
+name = "chatapi"
+version = "0.1.0"
+description = "Streaming chat backend: SSE token streaming, API-key auth, per-key rate limits, conversation history, provider routing"
+readme = "README.md"
+authors = [
+    { name = "Shilpa Angadi", email = "7709654+shilpa-angadi@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "psycopg[binary]>=3.2.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "typer>=0.29.3",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+chatapi = "chatapi.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PL", "N"]
+ignore = ["PLC0415", "PLR0913", "PLR2004", "PLR0911", "PLR0915", "PLR0912", "RUF001"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR2004", "S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/chatapi"]
+plugins = ["pydantic.mypy"]
